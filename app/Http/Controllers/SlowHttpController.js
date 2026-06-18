@@ -1,14 +1,9 @@
-import UserModel from "../../Models/UserModel.js";
-import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
-import { sleep } from "../../../utils/sleep.js";
+import SlowHttpJob from '../../Jobs/SlowHttpJob.js'
 
 export default async function SlowHttpController(request, response) {
+  await SlowHttpJob.dispatch('executar-job', {})
 
-    await sleep(5);
-
-    return response.status(200).json({
-        response: "ok"
-    });
-
+  return response.status(200).json({
+    response: 'ok'
+  })
 }
